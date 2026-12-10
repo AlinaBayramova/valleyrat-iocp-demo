@@ -9,7 +9,7 @@
 ## Требования
 
 - Windows x64, Python 3.11 x64.
-- Запуск от администратора с включённым `SeDebugPrivilege`: без него `NtOpenProcess` к системному процессу не пройдёт.
+- Запуск от администратора: скрипт сам включает `SeDebugPrivilege`; без него `NtOpenProcess` к системному процессу не пройдёт.
 - Служба `Schedule` должна быть запущена: скрипт сам находит её PID в `svchost.exe`.
 
 ## Запуск
@@ -23,6 +23,8 @@ python svchost_iocp_injector.py
 Пример вывода:
 
 ```text
+svchost Schedule PID: 1724
+SeDebugPrivilege: OK
 портов в svchost: ['0x18', '0x74', '0x134', '0x26c', '0x328', '0x3ac', '0x3dc']
 posted=7 rc=0x36a72ffc38 rdx=0x163317a0200 r8=0x0
 ```
