@@ -10,33 +10,29 @@
 
 - Windows x64, Python 3.11 x64.
 - Запуск от администратора.
-- Для `--target svchost` нужен `SeDebugPrivilege` — скрипт пытается включить его сам.
+- Цель — x64-процесс, у которого есть порт `IoCompletion`. Для системного процесса нужен `SeDebugPrivilege` — скрипт пытается включить его сам.
+- PID цели передаётся через `--pid`. Скрипт не ищет цель сам.
 - Для видимого окна калькулятора — интерактивная сессия (RDP), не WinRM: иначе процесс окажется в session 0.
-
-## Режимы
-
-| Режим | Команда | Что видно |
-| --- | --- | --- |
-| Тестовая жертва | `python demo_calc.py --target victim` | `calc.exe` с родителем — отдельным Python-процессом-жертвой. Если запускать в интерактивной сессии, окно видно. Самый безопасный вариант |
-| Служба, как в статье | `python demo_calc.py --target svchost` | `calc.exe` с родителем `svchost.exe` службы `Schedule`. Окна не будет: служба в session 0, смотрите Sysmon / Process Explorer |
-| Пользовательская сессия | `python demo_calc.py --target explorer` | Тоже даёт окно, но explorer можно уронить |
 
 ## Запуск
 
+Например, для службы `Schedule`, как в статье:
+
 ```powershell
-python demo_calc.py --target victim
+$svcPid = (Get-CimInstance Win32_Service -Filter "Name='Schedule'").ProcessId
+python demo_calc.py --pid $svcPid
 ```
 
-Для службы `Schedule`:
+Для любого другого процесса с IOCP:
 
 ```powershell
-python demo_calc.py --target svchost
+python demo_calc.py --pid <PID>
 ```
 
 ## Что считается успехом
 
 ```text
-calc.exe PID 5678, родитель PID 1234 (python.exe, тестовая жертва)
+calc.exe PID 5678, родитель PID 1234 (цель PID 1234)
 РЕЗУЛЬТАТ: УСПЕХ — calc.exe создан процессом-целью.
 ```
 
@@ -44,7 +40,7 @@ calc.exe PID 5678, родитель PID 1234 (python.exe, тестовая же�
 
 Проверка руками:
 
-- Process Explorer: дерево `<жертва>` → `calc.exe` (для UWP может быть `CalculatorApp.exe`);
+- Process Explorer: дерево `<цель>` → `calc.exe` (для UWP может быть `CalculatorApp.exe`);
 - Task Manager → Details → колонка Parent;
 - Sysmon Event 1: `Image = C:\Windows\System32\calc.exe`, `ParentImage` — путь цели.
 
