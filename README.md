@@ -10,13 +10,14 @@
 
 - Windows x64, Python 3.11 x64.
 - Запуск от администратора: скрипт сам включает `SeDebugPrivilege`; без него `NtOpenProcess` к системному процессу не пройдёт.
-- Служба `Schedule` должна быть запущена: скрипт сам находит её PID в `svchost.exe`.
 
 ## Запуск
 
 ```powershell
 python svchost_iocp_injector.py
 ```
+
+Цель — `svchost.exe`, который хостит службу `Schedule` (Планировщик заданий). На стандартной Windows она запущена; если остановлена, скрипт напечатает `FAILED: svchost hosting Schedule not found` и выйдет.
 
 ## Что считается успехом
 
