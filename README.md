@@ -1,6 +1,6 @@
-# demo_calc.py — исполнение кода через порт завершения (Remote TP_DIRECT Insertion)
+# iocp_tp_direct.py — исполнение кода через порт завершения (Remote TP_DIRECT Insertion)
 
-`demo_calc.py` показывает технику на изолированной ВМ: в целевой процесс пишется небольшой shellcode, который вызывает `WinExec("C:\\Windows\\System32\\calc.exe")`; в порт завершения цели отправляется пакет с ключом — адресом поддельной `TP_DIRECT`. Пул целевого процесса вызывает callback, и `calc.exe` появляется как дочерний процесс цели.
+`iocp_tp_direct.py` показывает технику на изолированной ВМ: в целевой процесс пишется небольшой shellcode, который вызывает `WinExec("C:\\Windows\\System32\\calc.exe")`; в порт завершения цели отправляется пакет с ключом — адресом поддельной `TP_DIRECT`. Пул целевого процесса вызывает callback, и `calc.exe` появляется как дочерний процесс цели.
 
 Скрипт не использует `CreateRemoteThread` и APC. Он перебирает хэндлы цели, находит `IoCompletion`, дублирует его, пишет в цель shellcode и 72-байтовую структуру, а затем вызывает `PostQueuedCompletionStatus`.
 
@@ -20,13 +20,13 @@
 
 ```powershell
 $svcPid = (Get-CimInstance Win32_Service -Filter "Name='Schedule'").ProcessId
-python demo_calc.py --pid $svcPid
+python iocp_tp_direct.py --pid $svcPid
 ```
 
 Для любого другого процесса с IOCP:
 
 ```powershell
-python demo_calc.py --pid <PID>
+python iocp_tp_direct.py --pid <PID>
 ```
 
 ## Что считается успехом
