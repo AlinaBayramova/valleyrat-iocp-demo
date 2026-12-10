@@ -136,7 +136,7 @@ ports = ports_of(pid, ti)
 print("портов в svchost:", [hex(h) for h in ports])
 
 # 3. 0x478 = QUERY_INFORMATION (0x400) | DUP_HANDLE (0x40) |
-#    VM_WRITE (0x20) | VM_OPERATION (0x10) | VM_READ (0x8).
+#    VM_WRITE (0x20) | VM_READ (0x10) | VM_OPERATION (0x8).
 #    DUP_HANDLE нужен, чтобы продублировать хэндл чужого IOCP.
 hproc, st = nt_open(pid, 0x478)
 if not hproc:
