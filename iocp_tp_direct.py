@@ -268,7 +268,6 @@ def main():
     if found:
         print("calc.exe PID %d, родитель PID %d (цель PID %d)" % (found["pid"], found["ppid"], pid))
         print("РЕЗУЛЬТАТ: УСПЕХ — calc.exe создан процессом-целью.")
-        print("Это значит, что код исполнился в пуле потоков цели, а не в инъекторе.")
     else:
         print("calc.exe с родителем-целью не найден.")
         if seen:
