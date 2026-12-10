@@ -25,8 +25,9 @@ python svchost_iocp_injector.py
 ```text
 svchost Schedule PID: 1724
 SeDebugPrivilege: OK
-портов в svchost: ['0x18', '0x74', '0x134', '0x26c', '0x328', '0x3ac', '0x3dc']
+svchost IoCompletion ports: ['0x18', '0x74', '0x134', '0x26c', '0x328', '0x3ac', '0x3dc']
 posted=7 rc=0x36a72ffc38 rdx=0x163317a0200 r8=0x0
+SUCCESS: callback executed in target process (rdx=0x163317a0200)
 ```
 
 - `posted` — в скольких портах удалось поставить пакет; больше нуля;
