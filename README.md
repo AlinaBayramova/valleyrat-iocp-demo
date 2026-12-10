@@ -36,13 +36,19 @@ calc.exe PID 5678, родитель PID 1234 (цель PID 1234)
 РЕЗУЛЬТАТ: УСПЕХ — calc.exe создан процессом-целью.
 ```
 
-Критерий: `ParentProcessId` у `calc.exe` равен PID цели. Это значит, что код исполнился в пуле целевого процесса, а не в инъекторе.
+Критерий: `ParentProcessId` у `calc.exe` равен PID цели.
 
 Проверка руками:
 
 - Process Explorer: дерево `<цель>` → `calc.exe` (для UWP может быть `CalculatorApp.exe`);
 - Task Manager → Details → колонка Parent;
 - Sysmon Event 1: `Image = C:\Windows\System32\calc.exe`, `ParentImage` — путь цели.
+
+## Почему нет окна калькулятора
+
+Если цель — `svchost.exe` или другая системная служба, `calc.exe` запускается в session 0. Окна в вашей RDP-сессии не будет, даже если процесс создан. Проверяйте результат по `ParentProcessId`, Sysmon Event 1 или Process Explorer.
+
+Для видимого окна нужна цель в вашей интерактивной сессии. Например, `explorer.exe` (лабораторная ВМ, explorer можно уронить) или тестовый процесс с IOCP, запущенный в этой же сессии.
 
 ## Ограничения
 
